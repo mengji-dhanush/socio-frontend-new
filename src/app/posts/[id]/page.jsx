@@ -15,8 +15,10 @@ export default function ShowPostPage() {
     async function fetchData() {
       try {
         const [postRes, userRes] = await Promise.all([
-          fetch(`http://localhost:5000/posts/${id}`),
-          fetch("http://localhost:5000/currentUser"),
+          fetch("http://localhost:5000/me", { credentials: "include" }),
+          fetch(`http://localhost:5000/posts/${id}`, {
+            credentials: "include",
+          }),
         ]);
 
         if (!postRes.ok || !userRes.ok) throw new Error("Failed to fetch data");

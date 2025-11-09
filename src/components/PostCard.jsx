@@ -2,6 +2,12 @@
 import Link from "next/link";
 
 export default function PostCard({ post, currUser }) {
+  const handleDelete = () => {
+    fetch(`http://localhost:5000/posts/${post.postId}`, {
+      method: "DELETE",
+      credentials: "include",
+    });
+  };
   return (
     <div className="bg-white p-4 rounded shadow">
       <div className="flex justify-between items-center mb-2">
@@ -20,16 +26,16 @@ export default function PostCard({ post, currUser }) {
               <button className="text-xl font-bold">⋮</button>
               <div className="absolute right-0 mt-2 bg-white border rounded shadow-md flex flex-col">
                 <Link
-                  href={`/posts/${post._id}/edit`}
+                  href={`/posts/${post.postId}/edit`}
                   className="px-4 py-2 hover:bg-gray-100"
                 >
                   Edit Post
                 </Link>
-                <form action={`/posts/${post._id}`} method="POST">
+                <form onSubmit={handleDelete}>
                   <input type="hidden" name="_method" value="DELETE" />
                   <button
                     type="submit"
-                    className="px-4 py-2 hover:bg-gray-100 text-left"
+                    className="px-4 py-2 hover:bg-gray-100 text-left cursor-pointer"
                   >
                     Delete Post
                   </button>
@@ -50,7 +56,7 @@ export default function PostCard({ post, currUser }) {
 
       <div className="flex justify-end">
         <Link
-          href={`/posts/${post._id}`}
+          href={`/posts/${post.postId}`}
           className="text-purple-500 hover:underline"
         >
           Comments
